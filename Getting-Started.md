@@ -118,3 +118,16 @@ exports.handler = async (event) => {
     else return {"error": "no branch matched"};
 };
 ```
+Given an input of 
+```json
+{
+  "input": 9
+}
+```
+the Step Function above produces the following output:
+```json
+{
+  "input": 9,
+  "output": 3
+}
+```
