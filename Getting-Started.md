@@ -19,7 +19,7 @@ Download the Stepper executable [jar](https://search.maven.org/remotecontent?fil
 ```
 #### Manual setup
 Lets see the process in action with a simple Stepper file:
-```json
+```
 stepper HelloWorld {
 	output = "Hello World";
 }	
@@ -73,7 +73,7 @@ The yaml file specifies the ARN of the role that the Step Function should execut
 }
 ```
 We will now attempt to create a Step Function and have the compiler setup the Lambda and ASL for us.  The Stepper code below computes the square root of an input.
-```json
+```
 stepper SquareRoot {
 	output = Math.sqrt(input);
 }
