@@ -52,7 +52,7 @@ Stepper variables should follow Javascript variable naming conventions (camel ca
 reference it and assign a value to it using an expression or a task output. Assignment expressions should end with a 
 semicolon.
 
-```json
+```
     stepper assignment {
         a = 5.2;
         b = 10;
@@ -68,7 +68,7 @@ e has object f with property g set to ```false```.
 You can have expressions in your assignment. Any valid Javascript expression is a valid Stepper expression with a few limitations 
 noted below.
 
-```json
+```
 stepper Expressions {
         a = 1; b = 2; c = 3;
         d = "Hello world";
@@ -94,7 +94,7 @@ would in a regular programming language.
 
 ### if else
 
-```json
+```
    if (x > d.length + 10) {
       // logic
    } else {
@@ -110,7 +110,7 @@ The if condition can be followed by a single statement or statement block. Any J
 The ```when``` construct in Stepper is like the switch construct of C/Java. However, unlike C/Java, each case statement is actually
 an expression. The general syntax of ```when``` is
 
-```json
+```
     when {
       case <expression> : <statement-block>,
       case <expression> : <statement-block>,
@@ -127,13 +127,13 @@ is equivalent to the ```default``` block of switch statements.
 Stepper also supports the ```goto``` statement to cause execution to jump around arbitrarily. As with any programming language
 that supports ```goto```, the usual warnings apply. The syntax for ```goto``` is
 
-```json
+```
     goto "<label-name>"
 ```
 
 Labels are associated with statements and can be inserted by adding a @Label annotation before a given statement.
 
-```json
+```
     stepper assignment {
         a = 5.2;
         @Label("assign b") b = 10;
@@ -155,7 +155,7 @@ ASL. Stepper supports the traditional ```for``` loop, the iterative variant ```f
 
 To loop over a range, use the ```for``` loop
 
-```json
+```
 
     for (a = 0 to 10 step 2) {
       <statement+>
@@ -170,7 +170,7 @@ loop variable remains with its last value after the loop terminates.
 ```for``` loops are often used to iterate over collections. To loop over a javascript array, Stepper supports the ```for in```
 construct
 
-```json
+```
     for (n in names) {
       <statement+>
     }
@@ -180,7 +180,7 @@ construct
 
 The ```while``` loop evaluates a boolean predicate and executes the body of the loop as long as the predicate is true.
 
-```json
+```
 
     while (x < s.length) {
       <statement+>
@@ -193,7 +193,7 @@ Tasks are the mainstay of Step Functions. Tasks allow you to call activities, in
 calls to Lambdas. Stepper provides features that makes using Task states easier. Here is an example of making a call
 to insert a value into a queue:
 
-```json
+```
   task {
         "Resource": "arn:aws:states:::sqs:sendMessage",
         "Parameters": {
@@ -206,7 +206,7 @@ to insert a value into a queue:
 As you can see, the basic structure is very similar to the ASL construct. However, with Stepper tasks, you can get a 
 return value by simple assignment:
 
-```json
+```
   entry = 5;
   sqs = task {
         "Resource": "arn:aws:states:::sqs:sendMessage",
@@ -222,7 +222,7 @@ get the return value.
 
 To give the task with a very specific state name, simply add the label annotation.
 
-```json
+```
   @Label("mySqsTask")
   sqs = task {
         "Resource": "arn:aws:states:::sqs:sendMessage",
@@ -237,7 +237,7 @@ To give the task with a very specific state name, simply add the label annotatio
 
 The wait construct in Stepper is also a simplified version of the ASL state. 
 
-```json
+```
     wait {
       "Seconds": 10 // or "Timestamp": <constant or variable>
     }
@@ -249,7 +249,7 @@ The wait construct in Stepper is also a simplified version of the ASL state.
 
 Like the ```wait``` statement, the fail construct in Stepper is a simplified version of the ASL state. 
 
-```json
+```
     fail {
       "Cause": "Invalid response.",
       "Error": "ErrorA"
@@ -264,7 +264,7 @@ of the program or put in an explicit goto statement to special state of "<steppe
 
 Step Functions support declaring retry logic by error type. Stepper allows you to use annotations to describe the same.
 
-```json
+```
   stepper mytask {
         @RetryOnError("abc", "def") { "IntervalSeconds": 3, "MaxAttempts": 4, "BackoffRate": 5 }
         @RetryOnError("pqr") { "IntervalSeconds": 6 }
@@ -289,7 +289,7 @@ Step Function ```Task``` and ```Parallel``` states allow for the definition a ca
 "Catch" attribute allows one to jump to a different state upon encountering a particular exception. Stepper models the 
 catcher using tradition try/catch construct.
 
-```json
+```
   stepper Simple {
         a = 5;
         try {
@@ -319,8 +319,7 @@ in parallel. The syntax in ASL is particularly cumbersome as you have to embed t
 in parallel and invoke them by reference. 
 
 
-```json
-
+```
     stepper Para {
         a = 5 * 2;
         @Label("a")
