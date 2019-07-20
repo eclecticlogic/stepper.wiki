@@ -7,7 +7,7 @@
 Stepper attempts to mimic constructs from popular programming languages. The structure of a well formed Stepper program 
 is
 
-```json
+```
     <Annotation+>
     stepper <program-name> {
         statement+
@@ -16,7 +16,7 @@ is
 
 where ```Annotation``` is 
 
-```json
+```
    @[ID] ( scalar )
 ```
 
@@ -31,7 +31,7 @@ also used as the name of the step-function when the Stepper compiler is used to 
 
 Here is a minimal Stepper program showing the use of annotations.
 
-```json
+```
     @Comment("This is a minimal stepper program")
     @TimeoutSeconds(1800)
     @Version("1.0")
