@@ -204,7 +204,7 @@ following state machine.
 Stepper can automatically register the Lambda and create the Step Function or it can output the code for those pieces 
 and you can manually register them. Stepper supports:
 
-- variables, assignments and expressions
+- [variables, assignments and expressions](Language-Reference#variables)
 - if/else branching
 - for loops over range with step and looping over collections
 - while loops
@@ -217,5 +217,5 @@ and you can manually register them. Stepper supports:
 - goto statement for complex logic
 - try/catch construct for error handling.
 
-To learn how to get started with Stepper, head over to the [Getting Started](Getting-Started.md) page of the wiki. The [language reference](Language-Reference.md) is
+To learn how to get started with Stepper, head over to the [Getting Started](Getting-Started) page of the wiki. The [language reference](Language-Reference) is
 also accessible from the wiki pages. 

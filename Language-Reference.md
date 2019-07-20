@@ -40,7 +40,7 @@ Here is a minimal Stepper program showing the use of annotations.
     }
 ```  
 
-## Variables
+## [Variables](#variables)
 
 ASL doesn't work directly with variables. Instead, ASL requires you to manipulate json attributes using ```InputPath```, 
 ```OutputPath``` and ```ResultPath```. This makes for a non-standard programming model. Stepper allows you to use
@@ -86,7 +86,7 @@ and calls to functions that produce side-effects (e.g., ```total = students.push
 
 Talk about variables, naming convention, assignment of values and expressions supported.
 
-## Branching
+## [Branching](#branching)
 
 Branching in Step Functions is not intuitive. One has to use the "Choice" state type and branch out to various other steps
 based on predicates reduced to cumbersome JSON constructs. Stepper allow you to use multiple branching constructs as you 
@@ -146,7 +146,7 @@ and before each case keyword of the when construct. Every stepper program has a 
 to the name of the stepper program (assignment.success in our example above) that is the last step of the state machine and
 is setup as a ```success``` ASL state. 
 
-## Loops
+## [Loops](#loops)
 
 Stepper allows you to express loops and iterations more naturally without having to manually create cumbersome constructs in 
 ASL. Stepper supports the traditional ```for``` loop, the iterative variant ```for in``` and ```while``` loops. 
@@ -187,7 +187,7 @@ The ```while``` loop evaluates a boolean predicate and executes the body of the 
     }
 ``` 
 
-## Tasks
+## [Tasks](#tasks)
 
 Tasks are the mainstay of Step Functions. Tasks allow you to call activities, insert into SQS, read from Dynamo and make
 calls to Lambdas. Stepper provides features that makes using Task states easier. Here is an example of making a call
@@ -233,7 +233,7 @@ To give the task with a very specific state name, simply add the label annotatio
     }
 ``` 
 
-## Wait
+## [Wait](#wait)
 
 The wait construct in Stepper is also a simplified version of the ASL state. 
 
@@ -243,7 +243,7 @@ The wait construct in Stepper is also a simplified version of the ASL state.
     }
 ```
 
-## Error Handling
+## [Error Handling](#errors)
   
 ### fail construct
 
@@ -311,7 +311,7 @@ is followed by a list of errors to which it applies. As seen, you can have multi
 can also declare a variable (errorInfo in the example above) that will be propagated to the next statement. The catch
 clause must terminate with a goto or fail statement.     
 
-## Parallel execution
+## [Parallel execution](#parallel)
 
 The ```Parallel``` state in Step Functions allow you to declare two or more child step-functions that will be executed
 in parallel. The syntax in ASL is particularly cumbersome as you have to embed the child step functions within the 
