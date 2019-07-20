@@ -8,7 +8,10 @@ Credentials can be supplied using (excerpt from from AWS SDK):
 - Instance profile credentials delivered through the Amazon EC2 metadata service
 
 ### The Compiler
-Download the Stepper executable [jar](https://search.maven.org/remotecontent?filepath=com/eclecticlogic/stepper/0.2.1/stepper-0.2.1-shade.jar) which contains the Stepper compiler. To compile you Stepper code, run the following command:
+Download the Stepper executable from maven: 
+
+[https://search.maven.org/remotecontent?filepath=com/eclecticlogic/stepper/0.2.1/stepper-0.2.1-shade.jar](https://search.maven.org/remotecontent?filepath=com/eclecticlogic/stepper/0.2.1/stepper-0.2.1-shade.jar) 
+This contains the Stepper compiler. To compile you Stepper code, run the following command:
 
 ```
 > java -jar stepper-<version>-shaded.jar [options] <stepper program file>
@@ -17,7 +20,7 @@ Download the Stepper executable [jar](https://search.maven.org/remotecontent?fil
       Compiles and installs Step Function ASL and Lambda using information 
       provided in yaml file.
 ```
-#### Manual setup
+#### Manual mode
 Lets see the process in action with a simple Stepper file:
 ```
 stepper HelloWorld {
@@ -49,7 +52,7 @@ HelloWorld.asl
 ```
 The simple step function that we ran did not need a supporting Lambda. If it did, a HelloWorld.js file would also have been created. You would then need to manually create the Lambda and then replace any references to `@@@lambda_helper_arn@@@` with the arn for the Lambda. 
 
-#### Automatic setup
+#### Automatic mode
 To have the Stepper compiler automatically setup your ASL and supporting Lambda, ensure that your AWS credentials are setup as described in the Prerequisites above. Then create a yaml file with information to support the install:
 ```yaml 
 stepFunction:

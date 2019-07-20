@@ -1,7 +1,7 @@
 Stepper
 ====
 
-Stepper to Step Functions = High level language to Assembly.
+Stepper is to Step Functions = High level language is to Assembly.
  
 Stepper allows you to write AWS Step Functions using modern programming constructs such as `if else` branching, `for` 
 and `while` loops, `try catch` for error handling and natural expressions such as `a = arr.length + 1`. 
@@ -204,7 +204,7 @@ following state machine.
 Stepper can automatically register the Lambda and create the Step Function or it can output the code for those pieces 
 and you can manually register them. Stepper supports:
 
-- variable assignments and expressions
+- variables, assignments and expressions
 - if/else branching
 - for loops over range with step and looping over collections
 - while loops
@@ -217,5 +217,5 @@ and you can manually register them. Stepper supports:
 - goto statement for complex logic
 - try/catch construct for error handling.
 
-To learn how to get started with Stepper, head over to the Getting Started page of the wiki. The language reference is
+To learn how to get started with Stepper, head over to the [Getting Started](Getting-Started.md) page of the wiki. The [language reference](Language-Reference.md) is
 also accessible from the wiki pages. 
