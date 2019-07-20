@@ -105,7 +105,7 @@ would in a regular programming language.
 The if condition can be followed by a single statement or statement block. Any Javascript compliant expression can be used in the condition. However, methods that mutate state and unary operators 
 (increment/decrement) are not allowed. You can also chain multiple if statements with if, else if constructs. 
 
-### when
+### [when](#when)
 
 The ```when``` construct in Stepper is like the switch construct of C/Java. However, unlike C/Java, each case statement is actually
 an expression. The general syntax of ```when``` is
@@ -122,7 +122,7 @@ an expression. The general syntax of ```when``` is
 Again, expression have Javascript syntax with the same restrictions as if/else predicates. The ```else``` block is optional and
 is equivalent to the ```default``` block of switch statements. 
 
-### goto
+### [goto](#goto)
 
 Stepper also supports the ```goto``` statement to cause execution to jump around arbitrarily. As with any programming language
 that supports ```goto```, the usual warnings apply. The syntax for ```goto``` is
@@ -176,7 +176,7 @@ construct
     }
 ``` 
 
-### While loops
+### [While loops](#while)
 
 The ```while``` loop evaluates a boolean predicate and executes the body of the loop as long as the predicate is true.
 
@@ -283,7 +283,7 @@ The syntax for the retry annotation is
 
 Note: ```IntervalSeconds``` is optional and defaults to 1, ```MaxAttempts``` defaults to 3 and ```BackoffRate``` defaults to 2. 
 
-### try/catch construct for error handling.
+### [try/catch](#trycatch) construct for error handling.
 
 Step Function ```Task``` and ```Parallel``` states allow for the definition a catcher using a "Catch" attribute. The 
 "Catch" attribute allows one to jump to a different state upon encountering a particular exception. Stepper models the 
