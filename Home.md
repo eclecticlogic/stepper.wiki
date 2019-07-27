@@ -30,7 +30,7 @@ stepper Fibonnaci {
             "QueueUrl": "https://sqs.us-east-1.amazonaws.com/1570xxxx/fibo"
           }
         }
-        temp = fib;
+    temp = fib;
     fib += previous;
     previous = temp;
   }
