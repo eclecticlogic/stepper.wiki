@@ -27,7 +27,7 @@ stepper Fibonnaci {
       "Parameters": {
         "MessageBody.$": "$.body",
         "QueueUrl": "https://sqs.us-east-1.amazonaws.com/1570xxxx/fibo"
-        }
+      }
     }
     temp = fib;
     fib += previous;
