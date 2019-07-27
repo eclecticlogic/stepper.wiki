@@ -19,10 +19,8 @@ stepper Fibonnaci {
   fib = 0;
   
   for (c = 1 to 10) {
-    // queue message must be a string
-    body = fib + "";
-    // write to queue
-    sqs = task {
+    body = fib + ""; // queue message must be a string
+    sqs = task { // write to queue
       "Resource": "arn:aws:states:::sqs:sendMessage",
       "Parameters": {
         "MessageBody.$": "$.body",
