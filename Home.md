@@ -14,7 +14,6 @@ queue.
 @TimeoutSeconds(120)
 @Version("1.0")
 stepper Fibonnaci {
-  // first two fibonnaci are static
   
   previous = 1;
   fib = 0;
@@ -24,12 +23,12 @@ stepper Fibonnaci {
     body = fib + "";
     // write to queue
     sqs = task {
-            "Resource": "arn:aws:states:::sqs:sendMessage",
-          "Parameters": {
-            "MessageBody.$": "$.body",
-            "QueueUrl": "https://sqs.us-east-1.amazonaws.com/1570xxxx/fibo"
-          }
+      "Resource": "arn:aws:states:::sqs:sendMessage",
+      "Parameters": {
+        "MessageBody.$": "$.body",
+        "QueueUrl": "https://sqs.us-east-1.amazonaws.com/1570xxxx/fibo"
         }
+    }
     temp = fib;
     fib += previous;
     previous = temp;
