@@ -10,7 +10,7 @@ Credentials can be supplied using (excerpt from from AWS SDK):
 ### The Compiler
 Download the Stepper executable from maven: 
 
-[https://search.maven.org/remotecontent?filepath=com/eclecticlogic/stepper/0.2.1/stepper-0.2.1-shade.jar](https://search.maven.org/remotecontent?filepath=com/eclecticlogic/stepper/0.2.1/stepper-0.2.1-shade.jar) 
+[https://search.maven.org/remotecontent?filepath=com/eclecticlogic/stepper/0.9.0/stepper-0.9.0-shade.jar](https://search.maven.org/remotecontent?filepath=com/eclecticlogic/stepper/0.9.0/stepper-0.9.0-shade.jar) 
 This contains the Stepper compiler. To compile you Stepper code, run the following command:
 
 ```
@@ -29,7 +29,7 @@ stepper HelloWorld {
 ```
 Save the above code as helloworld.stepper. Run the following command:
 ```
-> java -jar stepper-0.2.1-shaded.jar helloworld.stepper
+> java -jar stepper-0.9.0-shaded.jar helloworld.stepper
 Wrote asl to HelloWorld.asl
 ```
 The step function ASL is written to the same directory as the Stepper program. 
